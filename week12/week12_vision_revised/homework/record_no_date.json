@@ -1,0 +1,53 @@
+{
+  "task": "收據抽取",
+  "question": "抽取這張收據的商家、日期與總額，列關鍵可見文字及不確定處。",
+  "detail": "auto",
+  "model": "gpt-5.4-mini",
+  "mode": "真實API",
+  "filename": "my_receipt_no_date.png",
+  "image": {
+    "mime_type": "image/png",
+    "width": 1000,
+    "height": 850,
+    "original_format": "PNG",
+    "original_bytes": 35307,
+    "sent_bytes": 35307,
+    "original_sha256": "a056e8b5602b4356bc1a5488aab86e5ab36c73f01115efb393613a51e0614322",
+    "sent_sha256": "a056e8b5602b4356bc1a5488aab86e5ab36c73f01115efb393613a51e0614322"
+  },
+  "result": {
+    "merchant": "SUNNY BOOKSHOP - HOMEWORK DEMO",
+    "date": null,
+    "total": 250,
+    "visible_text": [
+      "SUNNY BOOKSHOP - HOMEWORK DEMO",
+      "Pencil 3 x 15 45",
+      "Eraser 2 x 20 40",
+      "Notebook 2 x 65 130",
+      "Highlighter 1 x 35 35",
+      "TOTAL TWD 250",
+      "Fictional test data. Not a real receipt."
+    ],
+    "warnings": [
+      "圖片中未見日期欄位或日期文字，無法確認日期。",
+      "收據底部明確寫有『Fictional test data. Not a real receipt.』，因此這不是正式收據，資料可能僅供示意。"
+    ]
+  },
+  "usage": {
+    "input_tokens": 1267,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 158,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1425
+  },
+  "needs_human_review": true
+}
