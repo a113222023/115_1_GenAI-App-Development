@@ -1,0 +1,54 @@
+{
+  "task": "收據抽取",
+  "question": "抽取這張收據的商家、日期與總額，列關鍵可見文字及不確定處。",
+  "detail": "auto",
+  "model": "gpt-5.4-mini",
+  "mode": "真實API",
+  "filename": "my_receipt.png",
+  "image": {
+    "mime_type": "image/png",
+    "width": 1000,
+    "height": 850,
+    "original_format": "PNG",
+    "original_bytes": 38986,
+    "sent_bytes": 38986,
+    "original_sha256": "1d568edcdb2b26aa28026022513364ff3fda49945ca6aa8445d2e44ae16747e5",
+    "sent_sha256": "1d568edcdb2b26aa28026022513364ff3fda49945ca6aa8445d2e44ae16747e5"
+  },
+  "result": {
+    "merchant": "SUNNY BOOKSHOP - HOMEWORK DEMO",
+    "date": "2026-12-03",
+    "total": 250,
+    "visible_text": [
+      "SUNNY BOOKSHOP - HOMEWORK DEMO",
+      "Date: 2026-12-03",
+      "Pencil 3 x 15 45",
+      "Eraser 2 x 20 40",
+      "Notebook 2 x 65 130",
+      "Highlighter 1 x 35 35",
+      "TOTAL TWD 250",
+      "Fictional test data. Not a real receipt."
+    ],
+    "warnings": [
+      "圖片明確標示為「Fictional test data. Not a real receipt.」；屬示例/非真實收據。",
+      "總額僅依圖片上可見的「TOTAL TWD 250」抄錄，未從品項加總推算。"
+    ]
+  },
+  "usage": {
+    "input_tokens": 1267,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 180,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1447
+  },
+  "needs_human_review": true
+}
