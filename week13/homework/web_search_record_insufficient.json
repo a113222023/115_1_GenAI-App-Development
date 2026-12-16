@@ -1,0 +1,85 @@
+{
+  "answer": "根據 Streamlit 官方文件目前可見的資訊，**沒有找到「2.0 版」的確定發布日期**。官方的「Release notes」目前列出的最新版本是 **1.68.0**，發布日期為 **2026 年 12 月 1 日**，並未出現 2.0 版或其日期公告。([docs.streamlit.io](https://docs.streamlit.io/develop/quick-reference/release-notes?highlight=SessionState&utm_source=openai))\n\n另外，官方還有單獨的「Pre-release features」頁面，說明預發布/夜間版的機制，但這裡也**沒有看到 2.0 的正式發布日期**。([docs.streamlit.io](https://docs.streamlit.io/develop/quick-reference/prerelease?utm_source=openai))\n\n如果你要，我也可以再幫你查：\n1. 官方文件中是否有任何 **2.0 / v2** 的提及，\n2. 或者是否有 **GitHub / 發行說明** 提到時間表。",
+  "citations": [
+    {
+      "title": "Release notes - Streamlit Docs",
+      "url": "https://docs.streamlit.io/develop/quick-reference/release-notes?highlight=SessionState&utm_source=openai"
+    },
+    {
+      "title": "Pre-release features - Streamlit Docs",
+      "url": "https://docs.streamlit.io/develop/quick-reference/prerelease?utm_source=openai"
+    }
+  ],
+  "consulted_urls": [
+    "https://docs.streamlit.io/develop/quick-reference/release-notes?highlight=SessionState",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes/2026",
+    "https://docs.streamlit.io/knowledge-base/using-streamlit/how-upgrade-latest-version-streamlit",
+    "https://docs.streamlit.io/develop/quick-reference/prerelease",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes/2025",
+    "https://docs.streamlit.io/develop/quick-reference",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes/2024",
+    "https://docs.streamlit.io/knowledge-base/using-streamlit/sanity-checks",
+    "https://docs.streamlit.io/get-started/why-streamlit",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes/2022",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes/2023",
+    "https://docs.streamlit.io/develop/quick-reference/release-notes?highlight=SessionState&utm_source=openai",
+    "https://docs.streamlit.io/develop/quick-reference/prerelease?utm_source=openai"
+  ],
+  "search_queries": [
+    "site:docs.streamlit.io Streamlit 2.0 release date",
+    "site:docs.streamlit.io Streamlit 2.0 release"
+  ],
+  "question": "Streamlit官方是否已公布2.0版的確定發布日期？",
+  "task": {
+    "query": "Streamlit 2.0 release date",
+    "allowed_domains": [
+      "docs.streamlit.io"
+    ]
+  },
+  "model": "gpt-5.4-mini",
+  "function_call": {
+    "name": "prepare_search",
+    "call_id": "call_163ce1f7d3ac449c97856991183bd695",
+    "arguments": {
+      "search_query": "Streamlit 2.0 release date",
+      "scope": "Streamlit"
+    }
+  },
+  "queried_at_utc": "2026-12-16T08:26:20.502793+00:00",
+  "publication_date": null,
+  "usage": [
+    {
+      "input_tokens": 412,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 31,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 443
+    },
+    {
+      "input_tokens": 8841,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 4352,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 290,
+      "output_tokens_details": {
+        "reasoning_tokens": 69
+      },
+      "total_tokens": 9131
+    }
+  ]
+}
