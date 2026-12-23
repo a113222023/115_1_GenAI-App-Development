@@ -1,0 +1,149 @@
+{
+  "question": "Streamlit的st.cache_data和st.cache_resource分別適合快取什麼？請找官方依據。",
+  "model": "gpt-5.4-mini",
+  "steps": [
+    {
+      "turn": 1,
+      "tool": "search_official",
+      "arguments": {
+        "search_query": "st.cache_data st.cache_resource what to cache difference",
+        "scope": "Streamlit"
+      },
+      "result": {
+        "summary": "Use **`st.cache_data`** for **data results** and **`st.cache_resource`** for **shared, long-lived objects**. Streamlit says `st.cache_data` is for serializable data like DataFrames, lists, dicts, API responses, and it returns a **copy** each time, which makes it safer against mutation. `st.cache_resource` is for global resources like database connections or ML models, and it returns the **same object instance** across reruns/sessions, so mutations are shared. ([docs.streamlit.io](https://docs.streamlit.io/get-started/fundamentals/advanced-concepts))\n\n**Rule of thumb:**\n- **Cache data**: computations, query results, transformed DataFrames.\n- **Cache resource**: connections, models, clients, anything expensive to create and reused globally. ([docs.streamlit.io](https://docs.streamlit.io/develop/concepts/design/performance))\n\n**If unsure, start with `st.cache_data`.** Streamlit explicitly recommends that as the default choice in most cases. ([docs.streamlit.io](https://docs.streamlit.io/get-started/fundamentals/advanced-concepts))",
+        "candidates": [
+          {
+            "source_id": "s1",
+            "url": "https://docs.streamlit.io/develop/concepts/architecture/caching"
+          },
+          {
+            "source_id": "s2",
+            "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts"
+          },
+          {
+            "source_id": "s3",
+            "url": "https://docs.streamlit.io/develop/concepts/design/performance"
+          },
+          {
+            "source_id": "s4",
+            "url": "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_data"
+          },
+          {
+            "source_id": "s5",
+            "url": "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_resource"
+          },
+          {
+            "source_id": "s6",
+            "url": "https://docs.streamlit.io/1.42.0/develop/api-reference/caching-and-state/st.cache_data"
+          },
+          {
+            "source_id": "s7",
+            "url": "https://docs.streamlit.io/1.22.0/develop/api-reference/caching-and-state/st.cache_data"
+          },
+          {
+            "source_id": "s8",
+            "url": "https://docs.streamlit.io/develop/quick-reference/cheat-sheet"
+          },
+          {
+            "source_id": "s9",
+            "url": "https://docs.streamlit.io/1.23.0/develop/api-reference/caching-and-state/st.cache_data"
+          },
+          {
+            "source_id": "s10",
+            "url": "https://docs.streamlit.io/1.22.0/develop/api-reference/caching-and-state/st.cache_resource"
+          },
+          {
+            "source_id": "s11",
+            "url": "https://docs.streamlit.io/1.28.0/develop/api-reference/caching-and-state/st.cache_resource"
+          },
+          {
+            "source_id": "s12",
+            "url": "https://docs.streamlit.io/develop/api-reference/caching-and-state"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "tool": "read_official_page",
+      "arguments": {
+        "source_id": "s4"
+      },
+      "result": {
+        "ok": true,
+        "text": "Show API reference for\nVersion\nv\n1.69.0\nexpand_more\nstar\nTip\nThis page only contains information on the\nst.cache_data\nAPI. For a deeper dive into caching and how to use it, check out\nCaching\n. To keep dashboards fast with\nrefresh_mode=\"background\"\n, see\nBuild advanced dashboards\n.\nst.cache_data\nDecorator to cache functions that return data (e.g. dataframe transforms, database queries, ML inference).\nCached objects can be global or session-scoped. Global cached data is\navailable across all users, sessions, and reruns. Session-scoped cached\ndata is only available in the current session and removed when the\nsession disconnects.\nCached objects are stored in \"pickled\" form, which means that the return\nvalue of a cached function must be pickleable. Each caller of the cached\nfunction gets its own copy of the cached data.\nYou can clear a function's cache with\nfunc.clear()\nor clear the entire\ncache with\nst.cache_data.clear()\n.\nA function's arguments must be hashable to cache it. Streamlit makes a\nbest effort to hash a variety of objects, but the fallback hashing method\nrequires that the argument be pickleable, also. If you have an unhashable\nargument (like a database connection) or an argument you want to exclude\nfrom caching, use an underscore prefix in the argument name. In this case,\nStreamlit will return a cached value when all other arguments match a\nprevious function call. Alternatively, you can declare custom hashing\nfunctions with\nhash_funcs\n.\nObjects cached by\nst.cache_data\nare returned as copies. To cache a\nshared resource or something you want to mutate in place, use\nst.cache_resource\ninstead. To learn more about caching, see\nCaching overview\n.\nCached functions can be synchronous or asynchronous. To cache an asynchronous\nfunction, define it with\nasync def\n. Calling a cached asynchronous function\nreturns an awaitable, which you must await (for example, with\nasyncio.run\n).\nOn a cache miss, Streamlit runs the function and caches its awaited return\nvalue. On a cache hit, Streamlit returns the cached value without rerunning\nthe function. The caller is responsible for driving the awaitable.\nNote\nCalls to a decorated coroutine function remain awaitable, but\ninspect.iscoroutinefunction\ndoes not identify the decorated callable\nas a coroutine function. Callback frameworks that rely on this check\nshould receive a separate\nasync def\nadapter that awaits the cached\nfunction.\ninspect.unwrap\nbypasses caching. For details, see GitHub\nissue\n#16803\n.\nFunction signature\n[source]\nst.cache_data(func=None, *, ttl, max_entries, max_size, show_spinner, show_time=False, persist, hash_funcs=None, scope=\"global\", refresh_mode=\"foreground\")\nParameters\nfunc\n(callable)\nThe function to cache. Streamlit hashes the function's source code.\nttl\n(float, timedelta, str, or None)\nThe maximum age of a returned entry from the cache. Can be one of:\nNone\nif cache entries should never expire (default).\nA number specifying the time in seconds.\nA string specifying the time in a format supp"
+      }
+    },
+    {
+      "turn": 3,
+      "tool": "read_official_page",
+      "arguments": {
+        "source_id": "s5"
+      },
+      "result": {
+        "ok": true,
+        "text": "Show API reference for\nVersion\nv\n1.69.0\nexpand_more\nstar\nTip\nThis page only contains information on the\nst.cache_resource\nAPI. For a deeper dive into caching and how to use it, check out\nCaching\n.\nst.cache_resource\nDecorator to cache functions that return resource objects (e.g. database connections, ML models).\nCached objects can be global or session-scoped. Global resources are\nshared across all users, sessions, and reruns. Session-scoped resources are\nscoped to the current session and are removed when the session disconnects.\nGlobal resources must be thread-safe. If thread safety is an issue,\nconsider using a session-scoped cache or storing the resource in\nst.session_state\ninstead.\nYou can clear a function's cache with\nfunc.clear()\nor clear the entire\ncache with\nst.cache_resource.clear()\n.\nA function's arguments must be hashable to cache it. Streamlit makes a\nbest effort to hash a variety of objects, but the fallback hashing method\nrequires that the argument be pickleable, also. If you have an unhashable\nargument (like a database connection) or an argument you want to exclude\nfrom caching, use an underscore prefix in the argument name. In this case,\nStreamlit will return a cached value when all other arguments match a\nprevious function call. Alternatively, you can declare custom hashing\nfunctions with\nhash_funcs\n.\nObjects cached by\nst.cache_resource\nact like singletons and can\nmutate. To cache data and return copies, use\nst.cache_data\ninstead.\nTo learn more about caching, see\nCaching overview\n.\nCached functions can be synchronous or asynchronous. To cache an asynchronous\nfunction, define it with\nasync def\n. Calling a cached asynchronous function\nreturns an awaitable, which you must await (for example, with\nasyncio.run\n).\nOn a cache miss, Streamlit runs the function and caches its awaited return\nvalue. On a cache hit, Streamlit returns the cached value without rerunning\nthe function. The caller is responsible for driving the awaitable.\nNote\nCalls to a decorated coroutine function remain awaitable, but\ninspect.iscoroutinefunction\ndoes not identify the decorated callable\nas a coroutine function. Callback frameworks that rely on this check\nshould receive a separate\nasync def\nadapter that awaits the cached\nfunction.\ninspect.unwrap\nbypasses caching. For details, see GitHub\nissue\n#16803\n.\nWarning\nCaching a live, event-loop-bound async object (such as an async\nclient) is not supported. Streamlit may close event loops in its\nnormal operation and make such a cached object raise an\nEvent loop closed\nerror. Cache resources that remain valid\nindependently of the event loop that created them.\nTo upvote support for caching event-loop-bound async resources, see\nGitHub issue\n#16801\n.\nFunction signature\n[source]\nst.cache_resource(func, *, ttl, max_entries, show_spinner, show_time=False, validate, hash_funcs=None, on_release=None, scope=\"global\", refresh_mode=\"foreground\")\nParameters\nfunc\n(callable)\nThe function that creates the cached resource. Streamlit hashes "
+      }
+    }
+  ],
+  "pages": {
+    "s1": {
+      "url": "https://docs.streamlit.io/develop/concepts/architecture/caching",
+      "text": null
+    },
+    "s2": {
+      "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts",
+      "text": null
+    },
+    "s3": {
+      "url": "https://docs.streamlit.io/develop/concepts/design/performance",
+      "text": null
+    },
+    "s4": {
+      "url": "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_data",
+      "text": "Show API reference for\nVersion\nv\n1.69.0\nexpand_more\nstar\nTip\nThis page only contains information on the\nst.cache_data\nAPI. For a deeper dive into caching and how to use it, check out\nCaching\n. To keep dashboards fast with\nrefresh_mode=\"background\"\n, see\nBuild advanced dashboards\n.\nst.cache_data\nDecorator to cache functions that return data (e.g. dataframe transforms, database queries, ML inference).\nCached objects can be global or session-scoped. Global cached data is\navailable across all users, sessions, and reruns. Session-scoped cached\ndata is only available in the current session and removed when the\nsession disconnects.\nCached objects are stored in \"pickled\" form, which means that the return\nvalue of a cached function must be pickleable. Each caller of the cached\nfunction gets its own copy of the cached data.\nYou can clear a function's cache with\nfunc.clear()\nor clear the entire\ncache with\nst.cache_data.clear()\n.\nA function's arguments must be hashable to cache it. Streamlit makes a\nbest effort to hash a variety of objects, but the fallback hashing method\nrequires that the argument be pickleable, also. If you have an unhashable\nargument (like a database connection) or an argument you want to exclude\nfrom caching, use an underscore prefix in the argument name. In this case,\nStreamlit will return a cached value when all other arguments match a\nprevious function call. Alternatively, you can declare custom hashing\nfunctions with\nhash_funcs\n.\nObjects cached by\nst.cache_data\nare returned as copies. To cache a\nshared resource or something you want to mutate in place, use\nst.cache_resource\ninstead. To learn more about caching, see\nCaching overview\n.\nCached functions can be synchronous or asynchronous. To cache an asynchronous\nfunction, define it with\nasync def\n. Calling a cached asynchronous function\nreturns an awaitable, which you must await (for example, with\nasyncio.run\n).\nOn a cache miss, Streamlit runs the function and caches its awaited return\nvalue. On a cache hit, Streamlit returns the cached value without rerunning\nthe function. The caller is responsible for driving the awaitable.\nNote\nCalls to a decorated coroutine function remain awaitable, but\ninspect.iscoroutinefunction\ndoes not identify the decorated callable\nas a coroutine function. Callback frameworks that rely on this check\nshould receive a separate\nasync def\nadapter that awaits the cached\nfunction.\ninspect.unwrap\nbypasses caching. For details, see GitHub\nissue\n#16803\n.\nFunction signature\n[source]\nst.cache_data(func=None, *, ttl, max_entries, max_size, show_spinner, show_time=False, persist, hash_funcs=None, scope=\"global\", refresh_mode=\"foreground\")\nParameters\nfunc\n(callable)\nThe function to cache. Streamlit hashes the function's source code.\nttl\n(float, timedelta, str, or None)\nThe maximum age of a returned entry from the cache. Can be one of:\nNone\nif cache entries should never expire (default).\nA number specifying the time in seconds.\nA string specifying the time in a format supp"
+    },
+    "s5": {
+      "url": "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_resource",
+      "text": "Show API reference for\nVersion\nv\n1.69.0\nexpand_more\nstar\nTip\nThis page only contains information on the\nst.cache_resource\nAPI. For a deeper dive into caching and how to use it, check out\nCaching\n.\nst.cache_resource\nDecorator to cache functions that return resource objects (e.g. database connections, ML models).\nCached objects can be global or session-scoped. Global resources are\nshared across all users, sessions, and reruns. Session-scoped resources are\nscoped to the current session and are removed when the session disconnects.\nGlobal resources must be thread-safe. If thread safety is an issue,\nconsider using a session-scoped cache or storing the resource in\nst.session_state\ninstead.\nYou can clear a function's cache with\nfunc.clear()\nor clear the entire\ncache with\nst.cache_resource.clear()\n.\nA function's arguments must be hashable to cache it. Streamlit makes a\nbest effort to hash a variety of objects, but the fallback hashing method\nrequires that the argument be pickleable, also. If you have an unhashable\nargument (like a database connection) or an argument you want to exclude\nfrom caching, use an underscore prefix in the argument name. In this case,\nStreamlit will return a cached value when all other arguments match a\nprevious function call. Alternatively, you can declare custom hashing\nfunctions with\nhash_funcs\n.\nObjects cached by\nst.cache_resource\nact like singletons and can\nmutate. To cache data and return copies, use\nst.cache_data\ninstead.\nTo learn more about caching, see\nCaching overview\n.\nCached functions can be synchronous or asynchronous. To cache an asynchronous\nfunction, define it with\nasync def\n. Calling a cached asynchronous function\nreturns an awaitable, which you must await (for example, with\nasyncio.run\n).\nOn a cache miss, Streamlit runs the function and caches its awaited return\nvalue. On a cache hit, Streamlit returns the cached value without rerunning\nthe function. The caller is responsible for driving the awaitable.\nNote\nCalls to a decorated coroutine function remain awaitable, but\ninspect.iscoroutinefunction\ndoes not identify the decorated callable\nas a coroutine function. Callback frameworks that rely on this check\nshould receive a separate\nasync def\nadapter that awaits the cached\nfunction.\ninspect.unwrap\nbypasses caching. For details, see GitHub\nissue\n#16803\n.\nWarning\nCaching a live, event-loop-bound async object (such as an async\nclient) is not supported. Streamlit may close event loops in its\nnormal operation and make such a cached object raise an\nEvent loop closed\nerror. Cache resources that remain valid\nindependently of the event loop that created them.\nTo upvote support for caching event-loop-bound async resources, see\nGitHub issue\n#16801\n.\nFunction signature\n[source]\nst.cache_resource(func, *, ttl, max_entries, show_spinner, show_time=False, validate, hash_funcs=None, on_release=None, scope=\"global\", refresh_mode=\"foreground\")\nParameters\nfunc\n(callable)\nThe function that creates the cached resource. Streamlit hashes "
+    },
+    "s6": {
+      "url": "https://docs.streamlit.io/1.42.0/develop/api-reference/caching-and-state/st.cache_data",
+      "text": null
+    },
+    "s7": {
+      "url": "https://docs.streamlit.io/1.22.0/develop/api-reference/caching-and-state/st.cache_data",
+      "text": null
+    },
+    "s8": {
+      "url": "https://docs.streamlit.io/develop/quick-reference/cheat-sheet",
+      "text": null
+    },
+    "s9": {
+      "url": "https://docs.streamlit.io/1.23.0/develop/api-reference/caching-and-state/st.cache_data",
+      "text": null
+    },
+    "s10": {
+      "url": "https://docs.streamlit.io/1.22.0/develop/api-reference/caching-and-state/st.cache_resource",
+      "text": null
+    },
+    "s11": {
+      "url": "https://docs.streamlit.io/1.28.0/develop/api-reference/caching-and-state/st.cache_resource",
+      "text": null
+    },
+    "s12": {
+      "url": "https://docs.streamlit.io/develop/api-reference/caching-and-state",
+      "text": null
+    }
+  },
+  "answer": {
+    "status": "answered",
+    "answer": "依官方文件：\n\n- `st.cache_data` 適合快取**資料結果**，例如 dataframe 轉換、資料庫查詢、ML inference 的回傳值。它快取的是可序列化的資料，且**每個呼叫者會拿到自己的副本**；若要快取可共享、要原地修改的物件，官方建議改用 `st.cache_resource`。\n- `st.cache_resource` 適合快取**資源物件**，例如資料庫連線、ML 模型。它快取的是可在多次 rerun / 多個 session 間共享的物件，而且**回傳同一個物件實例**，像 singleton 一樣可被共用與變動。\n\n官方也明講：`st.cache_data` 是「return data」，`st.cache_resource` 是「return resource objects」。",
+    "source_ids": [
+      "s4",
+      "s5"
+    ]
+  },
+  "stop": "answered",
+  "api_calls": 5
+}
